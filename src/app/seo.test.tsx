@@ -24,7 +24,7 @@ describe("SEO foundation", () => {
       { userAgent: "*", allow: "/" },
     ]);
     expect(result.sitemap).toContain("/sitemap.xml");
-    expect(sitemap().length).toBe(5);
+    expect(sitemap().length).toBe(4);
 
     const llmsResponse = await getLlms();
     expect(llmsResponse.headers.get("content-type")).toContain("text/plain");
@@ -40,8 +40,8 @@ describe("SEO foundation", () => {
     const structuredData = JSON.parse(script?.textContent ?? "{}");
 
     expect(structuredData["@type"]).toBe("ProfessionalService");
-    expect(structuredData.hasOfferCatalog.itemListElement).toHaveLength(4);
-    expect(structuredData.serviceType).toContain("Marketing digital");
+    expect(structuredData.hasOfferCatalog.itemListElement).toHaveLength(3);
+    expect(structuredData.serviceType).toContain("Sistemas de gestión para negocios");
 
     const notFoundView = render(<NotFound />);
     expect(notFoundView.getByRole("heading", { level: 1 }).textContent).toContain("página no está disponible");

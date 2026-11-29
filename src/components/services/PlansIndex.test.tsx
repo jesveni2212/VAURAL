@@ -44,7 +44,7 @@ describe("PlansIndex", () => {
     fireEvent.focus(title);
 
     expect(title.closest("li")?.dataset.active).toBe("true");
-    expect(screen.getByTestId("plans-counter").textContent).toBe("02");
+    expect(screen.getByTestId("plans-counter").textContent).toBe("01");
     expect(document.documentElement.style.getPropertyValue("--accent")).toBe("#C8F542");
   });
 
@@ -53,7 +53,7 @@ describe("PlansIndex", () => {
 
     fireEvent.focus(screen.getByRole("link", { name: "Páginas web" }));
 
-    const otherTitle = screen.getByRole("link", { name: "Asesoría digital" });
+    const otherTitle = screen.getByRole("link", { name: "Contenido para redes" });
     expect(otherTitle.className).toContain("opacity-45");
     expect(otherTitle.closest("li")?.className).not.toMatch(/\bopacity-\d/);
   });
@@ -61,7 +61,7 @@ describe("PlansIndex", () => {
   it("keeps a real link to each plan page", () => {
     renderPlans();
 
-    expect(screen.getByRole("link", { name: "Marketing digital" }).getAttribute("href")).toBe("/servicios/marketing-digital");
+    expect(screen.getByRole("link", { name: "Sistemas de gestión para negocios" }).getAttribute("href")).toBe("/servicios/sistemas-de-gestion");
   });
 
   it("opens the plan detail, moves to the next plan and returns focus on close", () => {
@@ -75,10 +75,10 @@ describe("PlansIndex", () => {
     expect(within(dialog).getByText("Incluye")).toBeTruthy();
 
     fireEvent.click(within(dialog).getByRole("button", { name: /siguiente plan/i, hidden: true }));
-    expect(within(dialog).getByRole("heading", { name: "Contenido para redes", hidden: true })).toBeTruthy();
+    expect(within(dialog).getByRole("heading", { name: "Sistemas de gestión para negocios", hidden: true })).toBeTruthy();
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Cerrar", hidden: true }));
     expect(dialog.hasAttribute("open")).toBe(false);
-    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Contenido para redes" }));
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Sistemas de gestión para negocios" }));
   });
 });

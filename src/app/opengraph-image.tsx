@@ -25,14 +25,14 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, letterSpacing: 6, fontFamily: "sans-serif" }}>
-          <span style={{ width: 14, height: 14, borderRadius: 99, background: pillarAccent.asesoria }} />
+          <span style={{ width: 14, height: 14, borderRadius: 99, background: pillarAccent.web }} />
           VAURAL
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 112, lineHeight: 0.95, letterSpacing: -3 }}>
           <span>De la idea</span>
           <span style={{ display: "flex", gap: 24 }}>
             al
-            <span style={{ background: pillarAccent.asesoria, padding: "0 16px", fontStyle: "italic" }}>cliente.</span>
+            <span style={{ background: pillarAccent.web, padding: "0 16px", fontStyle: "italic" }}>cliente.</span>
           </span>
         </div>
         <div style={{ display: "flex", gap: 34, fontSize: 24, fontFamily: "sans-serif", letterSpacing: 2 }}>

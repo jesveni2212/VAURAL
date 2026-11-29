@@ -2,12 +2,11 @@ import { describe, expect, it } from "vitest";
 import { getServiceBySlug, getServices } from "./services";
 
 describe("service pillars", () => {
-  it("returns the four pillars in presentation order", () => {
+  it("returns the three pillars in presentation order", () => {
     expect(getServices().map((service) => service.slug)).toEqual([
-      "asesoria-digital",
       "paginas-web",
+      "sistemas-de-gestion",
       "contenido-para-redes",
-      "marketing-digital",
     ]);
   });
 

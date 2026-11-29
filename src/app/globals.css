@@ -6,7 +6,7 @@
 @property --accent {
   syntax: "<color>";
   inherits: true;
-  initial-value: #4d6bff;
+  initial-value: #c8f542;
 }
 
 :root {
@@ -15,7 +15,7 @@
   --surface: #efefef;
   --muted: #6b6b6b;
   --line: rgb(10 10 10 / 0.12);
-  --accent: #4d6bff;
+  --accent: #c8f542;
   --on-accent: #0a0a0a;
   --danger: #b91c1c;
   color-scheme: light;

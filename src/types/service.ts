@@ -1,4 +1,4 @@
-export type PillarId = "asesoria" | "web" | "contenido" | "marketing";
+export type PillarId = "web" | "sistemas" | "contenido";
 
 export type Service = {
   id: PillarId;

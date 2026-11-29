@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-/** Service URLs from the first catalogue, folded into the four pillars. */
+/** Service URLs from the first catalogue, folded into the current pillars. */
 const legacyServiceRedirects: Record<string, string> = {
   "web-informativa": "paginas-web",
   "web-interactiva": "paginas-web",
@@ -9,16 +9,19 @@ const legacyServiceRedirects: Record<string, string> = {
   "contenido-redes": "contenido-para-redes",
 };
 
+/** Retired plans have no equivalent page: send visitors to the current plan list. */
+const retiredServices = ["asesoria-digital", "marketing-digital"];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async redirects() {
-    return Object.entries(legacyServiceRedirects).map(([from, to]) => ({
-      source: `/servicios/${from}`,
-      destination: `/servicios/${to}`,
-      permanent: true,
-    }));
+    const redirects = [
+      ...Object.entries(legacyServiceRedirects).map(([from, to]) => [from, `/servicios/${to}`]),
+      ...retiredServices.map((slug) => [slug, "/#planes"]),
+    ];
+    return redirects.map(([slug, destination]) => ({ source: `/servicios/${slug}`, destination, permanent: true }));
   },
 };
 

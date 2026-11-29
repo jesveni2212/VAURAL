@@ -16,7 +16,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-8">
         <div>
           <VauralLogo className="h-8 w-auto" />
-          <p className="mt-4 max-w-xs opacity-70">Agencia digital en Asunción. Asesoría, páginas web, contenido para redes y marketing digital.</p>
+          <p className="mt-4 max-w-xs opacity-70">Agencia digital en Asunción. Páginas web, sistemas de gestión para negocios y contenido para redes.</p>
         </div>
         <div className="flex flex-col gap-3 md:items-end">
           <p className="label-mono opacity-60">WhatsApp</p>

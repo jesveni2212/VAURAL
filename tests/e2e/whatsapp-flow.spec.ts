@@ -11,7 +11,7 @@ test("combina planes y prepara una consulta de WhatsApp", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Planes" })).toHaveAttribute("href", "#planes");
-  await expect(plans(page).locator("li")).toHaveCount(4);
+  await expect(plans(page).locator("li")).toHaveCount(3);
 
   const floatingWhatsApp = page.getByRole("link", { name: /abrir whatsapp/i });
   const floatingHref = await floatingWhatsApp.getAttribute("href");
@@ -19,7 +19,7 @@ test("combina planes y prepara una consulta de WhatsApp", async ({ page }) => {
 
   await page.getByRole("button", { name: "Elegir este plan (Páginas web)" }).click();
   await expect(page.getByRole("button", { name: "Elegido, tocá para quitar (Páginas web)", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Elegir este plan (Marketing digital)" }).click();
+  await page.getByRole("button", { name: "Elegir este plan (Sistemas de gestión para negocios)" }).click();
   await expect(page.getByText("Elegiste 2 servicios.")).toBeVisible();
 
   await page.locator("#contacto").scrollIntoViewIfNeeded();
@@ -33,17 +33,17 @@ test("combina planes y prepara una consulta de WhatsApp", async ({ page }) => {
   await expect(popup).toHaveURL(/(?:wa\.me\/595992396700|api\.whatsapp\.com\/send\/\?phone=595992396700)/);
   const decodedMessage = decodeURIComponent(popup.url().replace(/\+/g, " "));
   expect(decodedMessage).toContain("Páginas web");
-  expect(decodedMessage).toContain("Marketing digital");
+  expect(decodedMessage).toContain("Sistemas de gestión para negocios");
   expect(decodedMessage).toContain("Quiero mejorar la presencia digital de mi negocio.");
 });
 
 test("el recorrido avanza solo y tiñe la página con el color del pilar", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".swiper-slide-active")).toBeVisible();
-  await expect.poll(() => rootAccent(page)).toBe("rgb(77, 107, 255)");
+  await expect.poll(() => rootAccent(page)).toBe("rgb(200, 245, 66)");
 
-  await expect(page.getByText("02 / 04")).toBeVisible({ timeout: 6000 });
-  await expect.poll(() => rootAccent(page), { timeout: 3000 }).toBe("rgb(200, 245, 66)");
+  await expect(page.getByText("02 / 03")).toBeVisible({ timeout: 6000 });
+  await expect.poll(() => rootAccent(page), { timeout: 3000 }).toBe("rgb(255, 138, 42)");
 });
 
 test("señalar un plan rellena la fila y cambia el color de toda la página", async ({ page }) => {
@@ -131,6 +131,13 @@ test("las URLs anteriores redirigen al pilar nuevo", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/servicios\/paginas-web$/);
   await expect(page.locator("h1")).toHaveText("Páginas web");
+});
+
+test("los planes retirados redirigen a la lista de planes", async ({ page }) => {
+  for (const slug of ["marketing-digital", "asesoria-digital"]) {
+    await page.goto(`/servicios/${slug}`);
+    await expect(page).toHaveURL(/\/#planes$/);
+  }
 });
 
 test.describe("con movimiento reducido", () => {

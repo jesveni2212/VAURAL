@@ -7,8 +7,8 @@ describe("service detail routes", () => {
     const params = generateStaticParams();
 
     expect(params).toContainEqual({ slug: "paginas-web" });
-    expect(params).toContainEqual({ slug: "marketing-digital" });
-    expect(params).toHaveLength(4);
+    expect(params).toContainEqual({ slug: "sistemas-de-gestion" });
+    expect(params).toHaveLength(3);
   });
 
   it("generates metadata from pillar content", async () => {
@@ -30,6 +30,8 @@ describe("service detail routes", () => {
     expect(redirects).toContainEqual({ source: "/servicios/web-informativa", destination: "/servicios/paginas-web", permanent: true });
     expect(redirects).toContainEqual({ source: "/servicios/catalogo-digital", destination: "/servicios/paginas-web", permanent: true });
     expect(redirects).toContainEqual({ source: "/servicios/contenido-redes", destination: "/servicios/contenido-para-redes", permanent: true });
-    expect(redirects).toHaveLength(5);
+    expect(redirects).toContainEqual({ source: "/servicios/marketing-digital", destination: "/#planes", permanent: true });
+    expect(redirects).toContainEqual({ source: "/servicios/asesoria-digital", destination: "/#planes", permanent: true });
+    expect(redirects).toHaveLength(7);
   });
 });

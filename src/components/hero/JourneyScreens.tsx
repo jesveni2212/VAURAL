@@ -4,33 +4,6 @@ import type { PillarId } from "@/types/service";
 /** Items animate in (staggered) only while their slide is active — see `.journey-screen` in globals.css. */
 const stagger = (index: number) => ({ "--i": index }) as CSSProperties;
 
-function Check() {
-  return (
-    <span className="grid size-5 shrink-0 place-items-center rounded-md bg-accent text-on-accent">
-      <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-        <path d="m5 12.5 4.5 4.5L19 7.5" />
-      </svg>
-    </span>
-  );
-}
-
-function AdvisoryScreen() {
-  const items = ["Objetivos del negocio", "Público ideal", "Canales correctos", "Plan de acción"];
-  return (
-    <div className="h-full rounded-2xl bg-[#FAFAFA] p-5 text-[#0A0A0A] sm:p-6">
-      <p className="font-serif text-2xl sm:text-3xl">Plan para tu marca</p>
-      <ul className="mt-4">
-        {items.map((item, index) => (
-          <li key={item} data-stagger style={stagger(index)} className="flex items-center gap-3 border-b border-black/10 py-3 text-sm sm:text-base">
-            <Check />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function WebScreen() {
   return (
     <div className="h-full overflow-hidden rounded-2xl bg-white text-[#0A0A0A]">
@@ -49,6 +22,33 @@ function WebScreen() {
       <div className="mx-4 mt-3 grid grid-cols-3 gap-2">
         {[1, 2, 3].map((card) => <span key={card} data-stagger style={stagger(card)} className="h-14 rounded-lg bg-[#EFEFEF]" />)}
       </div>
+    </div>
+  );
+}
+
+function SystemsScreen() {
+  const products = [
+    { name: "Producto A", units: 48, low: false },
+    { name: "Producto B", units: 3, low: true },
+    { name: "Producto C", units: 25, low: false },
+    { name: "Producto D", units: 12, low: false },
+  ];
+  return (
+    <div className="flex h-full flex-col rounded-2xl bg-[#1A1A1A] p-4 text-[#FAFAFA] sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-serif text-2xl sm:text-3xl">Inventario</p>
+        <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px]">1 por reponer</span>
+      </div>
+      {/* Rows share the remaining height so the list always fits the device. */}
+      <ul className="mt-3 flex min-h-0 flex-1 flex-col">
+        {products.map((product, index) => (
+          <li key={product.name} data-stagger style={stagger(index)} className="flex flex-1 items-center gap-3 border-t border-white/10 text-sm">
+            <span className="flex-1">{product.name}</span>
+            {product.low ? <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] text-on-accent">Stock bajo</span> : null}
+            <span className="w-8 text-right font-mono">{product.units}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -72,34 +72,10 @@ function ContentScreen() {
   );
 }
 
-function MarketingScreen() {
-  const line = "M0 150 L40 140 L80 128 L120 120 L160 92 L200 70 L240 38 L260 30";
-  return (
-    <div className="flex h-full flex-col rounded-2xl bg-[#1A1A1A] p-4 text-[#FAFAFA] sm:p-5">
-      <div className="flex gap-2 font-mono text-[11px]">
-        <Chip>Alcance ↑</Chip>
-        <Chip>Consultas ↑</Chip>
-      </div>
-      <svg viewBox="0 0 260 170" className="mt-3 w-full flex-1" preserveAspectRatio="none" aria-hidden="true">
-        {[60, 110, 160].map((y) => <line key={y} x1="0" x2="260" y1={y} y2={y} stroke="#FAFAFA" strokeOpacity={y === 160 ? 0.25 : 0.08} />)}
-        <path d={`${line} L260 160 L0 160 Z`} fill="var(--accent)" fillOpacity="0.2" />
-        <path className="draw-line" d={line} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" />
-        <circle cx="240" cy="38" r="4" fill="#FAFAFA" />
-      </svg>
-      <p className="mt-2 font-mono text-[11px] text-white/60">Medimos qué funciona y lo mejoramos.</p>
-    </div>
-  );
-}
-
-function Chip({ children }: { children: ReactNode }) {
-  return <span className="rounded-full bg-white/10 px-3 py-1">{children}</span>;
-}
-
 const screens: Record<PillarId, () => ReactNode> = {
-  asesoria: AdvisoryScreen,
   web: WebScreen,
+  sistemas: SystemsScreen,
   contenido: ContentScreen,
-  marketing: MarketingScreen,
 };
 
 export function JourneyScreen({ id }: { id: PillarId }) {

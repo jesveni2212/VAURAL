@@ -95,7 +95,7 @@ export function HeroJourney({ services }: HeroJourneyProps) {
             <p className="mt-2 max-w-md text-muted">{current.shortDescription}</p>
           </div>
 
-          <div className="mt-6 grid grid-cols-[repeat(4,1fr)_auto] items-start gap-2" aria-label="Etapas del recorrido">
+          <div className="mt-6 grid grid-cols-[repeat(3,1fr)_auto] items-start gap-2" aria-label="Etapas del recorrido">
             {services.map((service, index) => (
               <button
                 key={service.id}

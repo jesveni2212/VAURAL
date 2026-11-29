@@ -2,24 +2,6 @@ import type { Service } from "@/types/service";
 
 const services: Service[] = [
   {
-    id: "asesoria",
-    slug: "asesoria-digital",
-    title: "Asesoría digital",
-    shortDescription: "Entendemos tu negocio y armamos un plan claro para crecer online.",
-    description:
-      "Analizamos cómo se presenta hoy tu negocio en internet, definimos objetivos realistas y te entregamos un plan de acción con prioridades, canales y próximos pasos.",
-    disciplines: ["Estrategia", "Plan de acción"],
-    includes: [
-      "Diagnóstico de tu presencia digital",
-      "Definición de objetivos y público",
-      "Elección de canales y formatos",
-      "Prioridades y próximos pasos",
-      "Sesión de acompañamiento",
-    ],
-    deliverables: ["Diagnóstico escrito", "Plan de acción", "Calendario de prioridades"],
-    order: 1,
-  },
-  {
     id: "web",
     slug: "paginas-web",
     title: "Páginas web",
@@ -35,6 +17,24 @@ const services: Service[] = [
       "Publicación y dominio",
     ],
     deliverables: ["Sitio publicado", "Estructura de contenido", "Guía de actualización"],
+    order: 1,
+  },
+  {
+    id: "sistemas",
+    slug: "sistemas-de-gestion",
+    title: "Sistemas de gestión para negocios",
+    shortDescription: "Ordenamos tu stock e inventario para que sepas qué tenés y qué te falta.",
+    description:
+      "Sistemas de stock e inventario que se ajustan correctamente al negocio, mostrando los productos, los ingresos, egresos y existencias en un solo lugar: fácil, rápido y práctico.",
+    disciplines: ["Stock", "Inventario", "Reportes"],
+    includes: [
+      "Relevamiento de cómo trabaja tu negocio",
+      "Registro de productos y categorías",
+      "Control de ingresos, egresos y existencias",
+      "Avisos de stock bajo",
+      "Reportes para decidir qué reponer",
+    ],
+    deliverables: ["Sistema funcionando", "Capacitación inicial", "Guía de uso básica"],
     order: 2,
   },
   {
@@ -54,24 +54,6 @@ const services: Service[] = [
     ],
     deliverables: ["Sistema visual de piezas", "Contenido listo para publicar", "Guía de uso básica"],
     order: 3,
-  },
-  {
-    id: "marketing",
-    slug: "marketing-digital",
-    title: "Marketing digital",
-    shortDescription: "Llevamos tu mensaje a más personas y medimos qué funciona.",
-    description:
-      "Planificamos y gestionamos campañas en redes y buscadores, definimos el público adecuado y revisamos los resultados para mejorar cada mes.",
-    disciplines: ["Campañas", "Métricas"],
-    includes: [
-      "Estrategia de campañas",
-      "Segmentación de público",
-      "Anuncios en redes sociales",
-      "Seguimiento de consultas y alcance",
-      "Informe de resultados",
-    ],
-    deliverables: ["Campañas configuradas", "Informe mensual", "Recomendaciones de mejora"],
-    order: 4,
   },
 ];
 

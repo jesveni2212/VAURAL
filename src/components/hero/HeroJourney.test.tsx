@@ -19,23 +19,23 @@ describe("HeroJourney", () => {
   it("starts on the first pillar and follows the chosen step", () => {
     render(<HeroJourney services={getServices()} />);
 
-    expect(screen.getByText("Asesoría digital")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Asesoría" }).getAttribute("aria-current")).toBe("step");
-
-    fireEvent.click(screen.getByRole("button", { name: "Web" }));
-
     expect(screen.getByText("Páginas web")).toBeTruthy();
-    expect(screen.getByText("02 / 04")).toBeTruthy();
-    expect(document.documentElement.style.getPropertyValue("--accent")).toBe("#C8F542");
+    expect(screen.getByRole("button", { name: "Web" }).getAttribute("aria-current")).toBe("step");
+
+    fireEvent.click(screen.getByRole("button", { name: "Sistemas" }));
+
+    expect(screen.getByText("Sistemas de gestión para negocios")).toBeTruthy();
+    expect(screen.getByText("02 / 03")).toBeTruthy();
+    expect(document.documentElement.style.getPropertyValue("--accent")).toBe("#FF8A2A");
   });
 
   it("shows the chosen step's screen while the slider is still loading", () => {
     render(<HeroJourney services={getServices()} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Web" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sistemas" }));
 
-    expect(screen.getByText("TU MARCA")).toBeTruthy();
-    expect(screen.queryByText("Plan para tu marca")).toBeNull();
+    expect(screen.getByText("Inventario")).toBeTruthy();
+    expect(screen.queryByText("TU MARCA")).toBeNull();
   });
 
   it("lets visitors pause the auto-advancing journey", () => {
