@@ -29,4 +29,6 @@ it("shows projects and selects the web service", () => {
   expect(within(section).getByText("Las vistas de SHIR Beauty y Mis Finanzas son ilustrativas, con datos de ejemplo.")).toBeTruthy();
   fireEvent.click(within(section).getAllByRole("button", { name: "Quiero algo así" })[1]);
   expect(screen.getByText("web")).toBeTruthy();
+  expect(within(section).getAllByRole("button", { name: "Agregado a tu consulta" })).toHaveLength(1);
+  expect(within(section).getAllByRole("button", { name: "Quiero algo así" })).toHaveLength(2);
 });
