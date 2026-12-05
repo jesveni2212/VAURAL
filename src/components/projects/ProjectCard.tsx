@@ -4,7 +4,7 @@ import { ProjectReferenceButton } from "./ProjectReferenceButton";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col border-t border-line pt-4">
+    <article className="flex flex-col border-t border-line pt-4 lg:row-span-6 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
       <Image
         src={project.image.src}
         alt={project.image.alt}
@@ -17,7 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <h3 className="mt-2 font-serif text-3xl">{project.name}</h3>
       <p className="mt-3 text-muted">{project.summary}</p>
       <p className="mt-4 text-sm text-muted">Diseño y desarrollo: VAURAL</p>
-      <div className="mt-6 flex flex-wrap items-center gap-4">
+      <div className="mt-6 flex flex-col items-start gap-4">
         <ProjectReferenceButton project={project} />
         <a
           href={project.url}

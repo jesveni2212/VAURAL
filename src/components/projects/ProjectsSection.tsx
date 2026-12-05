@@ -13,7 +13,7 @@ export function ProjectsSection() {
           Lo que ya <em>construimos.</em>
         </h2>
         <p className="mt-6 max-w-xl text-muted">Páginas y aplicaciones que diseñamos y desarrollamos.</p>
-        <div className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0">
           {getProjects().map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
         <p className="mt-8 text-sm text-muted">
