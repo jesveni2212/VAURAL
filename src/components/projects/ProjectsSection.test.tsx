@@ -19,7 +19,9 @@ it("shows projects and selects the web service", () => {
     ["Mis Finanzas", "https://maf.jesusvenialgo.com"],
   ]) {
     expect(within(section).getByRole("heading", { name })).toBeTruthy();
-    expect(within(section).getByRole("link", { name: new RegExp(name) }).getAttribute("href")).toBe(url);
+    const link = within(section).getByRole("link", { name: `Ver sitio: ${name}` });
+    expect(link.getAttribute("href")).toBe(url);
+    expect(link.textContent).toBe("Ver sitio ↗");
     expect(
       within(section).getByAltText(name === "01 Informática" ? "Portada de 01 Informática" : `Vista de ${name} con datos de ejemplo`),
     ).toBeTruthy();

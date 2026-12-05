@@ -156,10 +156,20 @@ test.describe("referencia de proyecto", () => {
 });
 
 test("las tarjetas de proyectos quedan alineadas entre sí", async ({ page }) => {
-  for (const width of [1024, 1280]) {
+  for (const width of [375, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#proyectos");
     await page.locator("#proyectos button").first().click();
+    // Botón y enlace comparten renglón en cada tarjeta.
+    const sameRow = () =>
+      page.locator("#proyectos article").evaluateAll((cards) =>
+        cards.every((card) => {
+          const middle = (el: HTMLElement) => el.offsetTop + el.offsetHeight / 2;
+          return Math.abs(middle(card.querySelector("button")!) - middle(card.querySelector("a")!)) <= 2;
+        }),
+      );
+    await expect.poll(sameRow, { message: `botón y enlace a ${width}px` }).toBe(true);
+    if (width < 1024) continue;
     for (const selector of ["article h3", "article button", "article a"]) {
       const tops = () =>
         page.locator(`#proyectos ${selector}`).evaluateAll((items) => new Set(items.map((item) => (item as HTMLElement).offsetTop)).size);

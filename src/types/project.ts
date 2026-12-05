@@ -6,7 +6,6 @@ export type Project = {
   category: string;
   summary: string;
   url: string;
-  linkLabel: string;
   serviceId: PillarId;
   image: {
     src: string;
