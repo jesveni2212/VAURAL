@@ -62,4 +62,16 @@ describe("QuoteForm", () => {
     expect(open).toHaveBeenCalledWith(expect.stringContaining("wa.me/595992396700"), "_blank", "noopener,noreferrer");
     open.mockRestore();
   });
+
+  it("shows and sends project references", () => {
+    cleanup();
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    render(<QuoteForm selectedServices={selectedServices} references={["SHIR Beauty"]}/>);
+    expect(screen.getByText("Referencia: SHIR Beauty")).toBeTruthy();
+    fireEvent.change(screen.getByPlaceholderText("Tu nombre"), { target: { value: "Ana" } });
+    fireEvent.change(screen.getByPlaceholderText("¿Qué te gustaría lograr?"), { target: { value: "Una web" } });
+    fireEvent.click(screen.getByRole("button", { name: /continuar por whatsapp/i }));
+    expect(open).toHaveBeenCalledWith(expect.stringContaining(encodeURIComponent("Referencia: SHIR Beauty")), "_blank", "noopener,noreferrer");
+    open.mockRestore();
+  });
 });

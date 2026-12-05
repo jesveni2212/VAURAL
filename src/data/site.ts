@@ -7,6 +7,7 @@ export const siteConfig = {
     "VAURAL es una agencia digital para negocios en Paraguay: páginas web, sistemas de gestión para negocios y contenido para redes. Consultá por WhatsApp y armá tu propuesta a medida.",
   navigation: [
     { label: "Servicios", href: "#recorrido" },
+    { label: "Proyectos", href: "#proyectos" },
     { label: "Planes", href: "#planes" },
     { label: "Contacto", href: "#contacto" },
   ],

@@ -9,6 +9,7 @@ import { WhatsAppLink } from "@/components/whatsapp/WhatsAppLink";
 
 type QuoteFormProps = {
   selectedServices: Service[];
+  references?: string[];
 };
 
 type FormValues = {
@@ -27,7 +28,7 @@ const initialValues: FormValues = {
   objective: "",
 };
 
-export function QuoteForm({ selectedServices }: QuoteFormProps) {
+export function QuoteForm({ selectedServices, references = [] }: QuoteFormProps) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedInput, setSubmittedInput] = useState<WhatsAppMessageInput | null>(null);
@@ -67,6 +68,7 @@ export function QuoteForm({ selectedServices }: QuoteFormProps) {
       email: values.email,
       objective: values.objective,
       services: selectedServices.map((service) => service.title),
+      references,
     };
 
     try {
@@ -97,6 +99,7 @@ export function QuoteForm({ selectedServices }: QuoteFormProps) {
             Todavía no elegiste un plan. <a href="#planes" className="text-fg underline underline-offset-4">Elegilo acá</a>.
           </p>
         )}
+        {references.length ? <p className="mt-3 text-sm text-muted">Referencia: {references.join(", ")}</p> : null}
         <FieldError message={errors.services} />
       </div>
 

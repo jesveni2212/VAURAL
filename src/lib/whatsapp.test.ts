@@ -45,4 +45,11 @@ describe("WhatsApp utilities", () => {
       "Se necesita un número de WhatsApp válido.",
     );
   });
+
+  it("includes references after services only when present", () => {
+    const message = buildWhatsAppMessage({ ...input, references: ["01 Informática", "SHIR Beauty"] });
+    expect(message).toContain("Referencia: 01 Informática, SHIR Beauty");
+    expect(message.indexOf("Referencia:")).toBeGreaterThan(message.indexOf("Catálogo digital"));
+    expect(buildWhatsAppMessage(input)).not.toContain("Referencia:");
+  });
 });

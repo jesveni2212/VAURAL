@@ -105,7 +105,7 @@ export function PlansIndex({ services }: PlansIndexProps) {
           ))}
         </ul>
 
-        <div ref={summaryRef} tabIndex={-1} className="outline-none">
+        <div id="tu-consulta" ref={summaryRef} tabIndex={-1} className="outline-none">
           <SelectionSummary />
         </div>
       </div>

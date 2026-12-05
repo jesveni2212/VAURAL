@@ -85,7 +85,7 @@ test("el menú lleva a Planes con la sección alineada arriba", async ({ page })
   await page.goto("/");
   await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Planes" }).click();
 
-  await expect.poll(async () => Math.round(await plans(page).evaluate((el) => el.getBoundingClientRect().top))).toBe(0);
+  await expect.poll(async () => Math.abs(Math.round(await plans(page).evaluate((el) => el.getBoundingClientRect().top)))).toBe(0);
 });
 
 test("el primer pantallazo muestra la cinta de pilares completa", async ({ page }) => {
@@ -138,6 +138,21 @@ test("los planes retirados redirigen a la lista de planes", async ({ page }) => 
     await page.goto(`/servicios/${slug}`);
     await expect(page).toHaveURL(/\/#planes$/);
   }
+});
+
+test.describe("referencia de proyecto", () => {
+  test("una referencia de proyecto llega a WhatsApp", async ({ page }) => {
+    await page.addInitScript(() => { window.open = (url) => { document.documentElement.dataset.whatsappUrl = String(url); return null; }; });
+    await page.goto("/");
+    await page.locator("#proyectos article").filter({ hasText: "SHIR Beauty" }).getByRole("button", { name: "Quiero algo así" }).click();
+    await expect(page.locator("#tu-consulta")).toBeFocused();
+    await page.getByLabel("Nombre").fill("Ana");
+    await page.getByLabel("Objetivo del proyecto").fill("Quiero una web");
+    await page.getByRole("button", { name: /continuar por whatsapp/i }).click();
+    const url = await page.locator("html").getAttribute("data-whatsapp-url");
+    expect(url).toContain("https://wa.me/");
+    expect(decodeURIComponent(url ?? "")).toContain("Referencia: SHIR Beauty");
+  });
 });
 
 test.describe("con movimiento reducido", () => {

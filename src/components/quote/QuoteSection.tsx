@@ -4,7 +4,7 @@ import { useSelection } from "@/components/providers/SelectionProvider";
 import { QuoteForm } from "./QuoteForm";
 
 export function QuoteSection() {
-  const { selectedServices } = useSelection();
+  const { selectedServices, references } = useSelection();
 
-  return <QuoteForm selectedServices={selectedServices} />;
+  return <QuoteForm selectedServices={selectedServices} references={references.map((reference) => reference.name)} />;
 }

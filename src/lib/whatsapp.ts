@@ -5,6 +5,7 @@ export type WhatsAppMessageInput = {
   email?: string;
   objective: string;
   services: string[];
+  references?: string[];
 };
 
 function normalizePhoneNumber(phoneNumber: string): string {
@@ -30,6 +31,7 @@ export function buildWhatsAppMessage(input: WhatsAppMessageInput): string {
     "",
     "Servicios de interés:",
     selectedServices,
+    ...(input.references?.length ? [`Referencia: ${input.references.join(", ")}`] : []),
     "",
     `Objetivo del proyecto: ${input.objective.trim()}`,
     "",

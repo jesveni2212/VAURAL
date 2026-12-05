@@ -42,6 +42,7 @@ describe("SiteHeader", () => {
     render(<SiteHeader />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
 
+    expect(nav.querySelector('a[href="#proyectos"]')).toBeTruthy();
     expect(nav.querySelector('a[href="#planes"]')).toBeTruthy();
     expect(screen.getByRole("link", { name: "Hablemos" }).getAttribute("href")).toBe("#contacto");
   });
